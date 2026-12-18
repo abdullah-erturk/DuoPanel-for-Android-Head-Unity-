@@ -26,6 +26,20 @@ public class UiUtil {
         return night != Configuration.UI_MODE_NIGHT_YES;
     }
 
+    /**
+     * Android 15+ (targetSdk 35) always draws edge-to-edge: pad the content by the status/navigation bars,
+     * as older versions did on their own.
+     */
+    public static void fitBars(android.app.Activity a) {
+        if (android.os.Build.VERSION.SDK_INT < 35) return;
+        a.findViewById(android.R.id.content).setOnApplyWindowInsetsListener((v, in) -> {
+            android.graphics.Insets b = in.getInsets(android.view.WindowInsets.Type.systemBars()
+                    | android.view.WindowInsets.Type.displayCutout() | android.view.WindowInsets.Type.ime());
+            v.setPadding(b.left, b.top, b.right, b.bottom);
+            return android.view.WindowInsets.CONSUMED;
+        });
+    }
+
     public static int theme(Context c) {
         return isLight(c) ? R.style.Theme_DuoPanel_Light : R.style.Theme_DuoPanel;
     }

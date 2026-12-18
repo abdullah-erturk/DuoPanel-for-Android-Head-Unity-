@@ -35,6 +35,7 @@ public class PairActivity extends Activity {
         View v = new View(this);
         v.setBackgroundColor(UiUtil.attr(this, R.attr.dpBg));
         setContentView(v);
+        UiUtil.fitBars(this);
         // ekran bolununce sistem bu ekrani yeniden olusturabilir: ikinci kez calistirma
         long token = getIntent().getLongExtra("t", 0);
         if (b != null || token == lastToken) { SplitLog.add("pair activity re-created, skipped"); return; }

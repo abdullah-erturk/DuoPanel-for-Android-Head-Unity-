@@ -100,6 +100,7 @@ public class MusicActivity extends Activity implements MusicHub.Listener {
             }
         });
         setContentView(root);
+        UiUtil.fitBars(this);
         paintBackground();
     }
 
