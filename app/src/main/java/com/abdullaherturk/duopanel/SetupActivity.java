@@ -25,6 +25,7 @@ public class SetupActivity extends Activity {
         setTheme(UiUtil.theme(this));
         super.onCreate(b);
         setContentView(R.layout.activity_setup);
+        UiUtil.fitBars(this);
         box = (LinearLayout) findViewById(R.id.ll_steps);
         steps.add(new Step(R.string.step_overlay, R.string.step_overlay_d) {
             boolean ok() { return PermissionHelper.overlay(SetupActivity.this); }

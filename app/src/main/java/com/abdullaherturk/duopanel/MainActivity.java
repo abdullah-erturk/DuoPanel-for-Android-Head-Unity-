@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
             return;
         }
         setContentView(R.layout.activity_main);
+        UiUtil.fitBars(this);
         findViewById(R.id.btn_setup).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { startActivity(new Intent(MainActivity.this, SetupActivity.class)); }
         });
