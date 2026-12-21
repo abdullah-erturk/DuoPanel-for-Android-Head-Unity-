@@ -356,7 +356,7 @@ public class OverlayService extends Service implements SplitController.Listener 
 
     private void updateRatioLabel(TextView t) {
         String l = Prefs.side(this, Prefs.LEFT), r = Prefs.side(this, Prefs.RIGHT);
-        t.setText("%" + (l == null || r == null ? 50 : Prefs.ratio(this, l, r)));
+        t.setText(getString(R.string.pct, l == null || r == null ? 50 : Prefs.ratio(this, l, r)));
     }
 
     public void updateIcons() {
@@ -417,8 +417,9 @@ public class OverlayService extends Service implements SplitController.Listener 
     }
 
     private String dirName(float deg) {
-        boolean tr = "tr".equals(Locale.getDefault().getLanguage());
-        String[] n = tr ? new String[]{"K", "KD", "D", "GD", "G", "GB", "B", "KB"}
+        String lang = Locale.getDefault().getLanguage();
+        String[] n = "tr".equals(lang) ? new String[]{"K", "KD", "D", "GD", "G", "GB", "B", "KB"}
+                : "pt".equals(lang) ? new String[]{"N", "NE", "L", "SE", "S", "SO", "O", "NO"}
                 : new String[]{"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
         return n[Math.round(((deg % 360 + 360) % 360) / 45f) % 8];
     }

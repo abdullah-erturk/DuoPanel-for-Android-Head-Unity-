@@ -113,4 +113,5 @@
     <string name="music_unpin_yes">Remove</string>
     <string name="music_settings">DuoPanel settings</string>
     <string name="strip_settings">Settings</string>
+    <string name="pct">%1$d%%</string>
 </resources>

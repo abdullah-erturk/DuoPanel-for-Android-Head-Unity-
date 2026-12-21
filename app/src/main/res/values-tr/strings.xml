@@ -113,4 +113,5 @@
     <string name="music_unpin_yes">Kaldır</string>
     <string name="music_settings">DuoPanel ayarları</string>
     <string name="strip_settings">Ayarlar</string>
+    <string name="pct">%%%1$d</string>
 </resources>
