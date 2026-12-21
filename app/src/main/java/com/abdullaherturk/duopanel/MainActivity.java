@@ -277,6 +277,7 @@ public class MainActivity extends Activity {
         for (int i = 0; i < 3; i++) {
             TextView t = (TextView) findViewById(ids[i]);
             final int v = vals[i];
+            t.setText(getString(R.string.pct, v));
             boolean sel = v == cur;
             t.setBackgroundResource(sel ? R.drawable.bg_pill : R.drawable.bg_pill_glass);
             t.setTextColor(UiUtil.attr(this, sel ? R.attr.dpAccent : R.attr.dpMuted));
@@ -333,7 +334,7 @@ public class MainActivity extends Activity {
                 }
             });
             final TextView ratio = pill(R.string.open);
-            ratio.setText("%" + Prefs.ratio(this, l, r));
+            ratio.setText(getString(R.string.pct, Prefs.ratio(this, l, r)));
             ratio.setContentDescription(getString(R.string.ratio_label));
             ratio.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {

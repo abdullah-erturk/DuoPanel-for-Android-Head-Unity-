@@ -19,7 +19,7 @@ public class SplitService extends AccessibilityService {
     private static final int ACTION_TOGGLE_SPLIT_SCREEN = 7;
     private static final int FLAG_LAUNCH_ADJACENT = 0x00001000;
     private static final Pattern SPLIT_ITEM = Pattern.compile(
-            "(split|bölünmüş|bolunmus|böl|yan yana|multi.?window|çoklu pencere|ekranı böl)", Pattern.CASE_INSENSITIVE);
+            "(split|bölünmüş|bolunmus|böl|yan yana|multi.?window|çoklu pencere|ekranı böl|dividida|dividir)", Pattern.CASE_INSENSITIVE);
 
     private static SplitService inst;
     private static boolean autoDone;
@@ -458,7 +458,7 @@ public class SplitService extends AccessibilityService {
 
     // ---------- yer degistirme: once sistemin kendi yontemi ----------
     private static final Pattern SWAP_ITEM = Pattern.compile(
-            "(swap|switch|yer değiş|yer degis|değiştir|degistir|takas)", Pattern.CASE_INSENSITIVE);
+            "(swap|switch|yer değiş|yer degis|değiştir|degistir|takas|inverter|trocar)", Pattern.CASE_INSENSITIVE);
 
     /** Bolunmus ekrandaki iki uygulamanin yerini degistirir:
      *  1) ayrac menusu (Samsung vb.), 2) ayraca cift dokunma (AOSP), 3) ikiliyi yeniden kurma */
